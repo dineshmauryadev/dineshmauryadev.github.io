@@ -99,18 +99,52 @@ footer{padding:44px 0 50px;color:var(--soft);font-size:14px;text-align:center}
 .rv{opacity:0;transform:translateY(24px);transition:opacity .8s ease,transform .8s ease}
 .rv.in{opacity:1;transform:none}
 @media (prefers-reduced-motion:reduce){.rv{opacity:1;transform:none}.ticker .track{animation:none}}
+@media (max-width:1024px){
+  .skills{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .highs{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
 @media (max-width:860px){
-  nav.top ul{display:none}
-  .hero{padding:64px 0 40px}
-  .hero-grid{grid-template-columns:minmax(0,1fr);gap:32px}
+  .wrap{padding:0 22px}
+  nav.top .wrap{height:auto;padding-top:12px;padding-bottom:12px;flex-direction:column;gap:8px}
+  nav.top ul{gap:22px}
+  nav.top ul a{font-size:12px}
+  .hero{padding:56px 0 40px;text-align:center}
+  .hero-grid{grid-template-columns:minmax(0,1fr);gap:28px;justify-items:center}
   .photo,.avatar{width:150px;height:150px}
-  .stats,.highs{grid-template-columns:repeat(2,minmax(0,1fr))}
-  .skills,.projects{grid-template-columns:minmax(0,1fr)}
+  .eyebrow{justify-content:center;flex-wrap:wrap;letter-spacing:.12em}
+  .eyebrow::before{display:none}
+  .lede{margin:22px auto 30px;font-size:17.5px}
+  .btns{justify-content:center}
+  .stats{grid-template-columns:repeat(2,minmax(0,1fr));gap:28px 16px;margin-top:56px;padding-top:36px;text-align:center}
+  .stats b{font-size:38px}
+  .projects{grid-template-columns:minmax(0,1fr)}
   .job summary{grid-template-columns:minmax(0,1fr) 40px}
   .job .when{grid-column:1;grid-row:2}
   .job .plus{grid-column:2;grid-row:1}
-  .contact{padding:56px 24px}
-  section{padding-top:80px}
+  .contact{margin-top:80px;padding:56px 24px;border-radius:24px}
+  section{padding-top:72px}
+  .sec-title{margin-bottom:32px}
+}
+@media (max-width:520px){
+  body{font-size:16px}
+  .wrap{padding:0 18px}
+  .ticker{height:32px;font-size:11px}
+  .ticker .track{gap:28px;padding-left:28px}
+  .ticker span::before{margin-right:28px}
+  .brand{font-size:20px}
+  nav.top ul{gap:16px}
+  nav.top ul a{font-size:11px;letter-spacing:.1em}
+  .hero{padding-top:40px}
+  .hero h1{font-size:clamp(46px,14vw,58px)}
+  .photo,.avatar{width:128px;height:128px;border-width:5px}
+  .stats b{font-size:32px}
+  .stats span{font-size:11px;letter-spacing:.1em}
+  .skills,.highs{grid-template-columns:minmax(0,1fr)}
+  .sk,.hi{padding:24px 20px;border-radius:18px}
+  .btns{flex-direction:column;align-items:stretch}
+  .btn{justify-content:center}
+  .contact{padding:48px 20px}
+  .contact h2{font-size:clamp(36px,11vw,48px)}
 }
 </style>
 </head>
