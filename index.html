@@ -98,7 +98,41 @@ section{padding:110px 0 0}
 footer{padding:44px 0 50px;color:var(--soft);font-size:14px;text-align:center}
 .rv{opacity:0;transform:translateY(24px);transition:opacity .8s ease,transform .8s ease}
 .rv.in{opacity:1;transform:none}
-@media (prefers-reduced-motion:reduce){.rv{opacity:1;transform:none}.ticker .track{animation:none}}
+/* ---------- motion ---------- */
+.progress{position:fixed;top:0;left:0;height:3px;width:100%;transform-origin:0 50%;transform:scaleX(0);background:linear-gradient(90deg,var(--accent),#9fd3c3);z-index:50;pointer-events:none}
+body::before{animation:drift 22s ease-in-out infinite alternate}
+@keyframes drift{0%{transform:translate3d(0,0,0) scale(1)}50%{transform:translate3d(-3%,2%,0) scale(1.06)}100%{transform:translate3d(2%,-2%,0) scale(1.02)}}
+.hero .rv.in>*{animation:rise .9s cubic-bezier(.2,.7,.2,1) both}
+.hero .rv.in>*:nth-child(2){animation-delay:.12s}
+.hero .rv.in>*:nth-child(3){animation-delay:.24s}
+.hero .rv.in>*:nth-child(4){animation-delay:.36s}
+@keyframes rise{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:none}}
+.photo.in{animation:pop .9s cubic-bezier(.2,.8,.2,1.2) both,float 6s ease-in-out 1s infinite,ring 3s ease-out 1.2s infinite}
+@keyframes pop{from{opacity:0;scale:.7}to{opacity:1;scale:1}}
+@keyframes float{0%,100%{translate:0 0}50%{translate:0 -10px}}
+@keyframes ring{0%{box-shadow:0 18px 40px rgba(26,25,22,.18),0 0 0 0 rgba(31,122,104,.35)}70%{box-shadow:0 18px 40px rgba(26,25,22,.18),0 0 0 18px rgba(31,122,104,0)}100%{box-shadow:0 18px 40px rgba(26,25,22,.18),0 0 0 0 rgba(31,122,104,0)}}
+.hero h1 em{background:linear-gradient(90deg,var(--accent),#3fae95,var(--accent));background-size:200% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:shine 6s linear infinite}
+@keyframes shine{to{background-position:-200% 0}}
+.eyebrow::before,.label::before{transform-origin:0 50%;animation:line 1s ease .3s both}
+@keyframes line{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+nav.top ul a{position:relative;transition:color .2s}
+nav.top ul a::after{content:"";position:absolute;left:0;right:0;bottom:-4px;height:1px;background:var(--accent);transform:scaleX(0);transform-origin:right;transition:transform .3s ease}
+nav.top ul a:hover::after{transform:scaleX(1);transform-origin:left}
+.btn{transition:transform .2s,box-shadow .2s,background .2s}
+.btn:hover{box-shadow:0 10px 24px rgba(26,25,22,.18)}
+.btn.dark:hover{background:var(--accent)}
+.contact .btn.dark:hover{background:#9fd3c3;color:var(--dark)}
+.sk .ic,.hi .ic{display:inline-block;transition:transform .4s cubic-bezier(.3,1.6,.5,1)}
+.sk:hover .ic,.hi:hover .ic{transform:translateY(-4px) rotate(-8deg) scale(1.15)}
+.sk,.hi{transition:opacity .8s ease,transform .6s ease,box-shadow .25s,border-color .25s}
+.hi:hover{transform:translateY(-4px);box-shadow:0 16px 36px rgba(26,25,22,.08);border-color:#cfe3dc}
+.sk:hover{border-color:#cfe3dc}
+.stats b{font-variant-numeric:tabular-nums}
+.contact{position:relative;overflow:hidden}
+.contact::before{content:"";position:absolute;width:520px;height:520px;border-radius:50%;top:-260px;left:50%;margin-left:-260px;background:radial-gradient(closest-side,rgba(159,211,195,.18),transparent);animation:glow 8s ease-in-out infinite alternate;pointer-events:none}
+.contact>*{position:relative}
+@keyframes glow{from{transform:translateX(-30%) scale(.9)}to{transform:translateX(30%) scale(1.15)}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}.progress{display:none}}
 @media (max-width:1024px){
   .skills{grid-template-columns:repeat(2,minmax(0,1fr))}
   .highs{grid-template-columns:repeat(2,minmax(0,1fr))}
@@ -149,6 +183,7 @@ footer{padding:44px 0 50px;color:var(--soft);font-size:14px;text-align:center}
 </style>
 </head>
 <body>
+<div class="progress" aria-hidden="true"></div>
 <div class="ticker" aria-hidden="true"><div class="track">
   <span>Android Developer</span><span>Kotlin · Java · Jetpack Compose</span><span>IoT · BLE · MQTT</span><span>Flutter · Dart · GetX</span><span>Play Store &amp; App Store</span>
   <span>Android Developer</span><span>Kotlin · Java · Jetpack Compose</span><span>IoT · BLE · MQTT</span><span>Flutter · Dart · GetX</span><span>Play Store &amp; App Store</span>
@@ -221,6 +256,19 @@ footer{padding:44px 0 50px;color:var(--soft);font-size:14px;text-align:center}
 document.getElementById('y').textContent=new Date().getFullYear();
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12});
 document.querySelectorAll('.rv').forEach(el=>io.observe(el));
+document.querySelectorAll('.skills,.highs').forEach(g=>[...g.children].forEach((c,i)=>{c.style.transitionDelay=(i%3)*110+'ms';c.addEventListener('transitionend',()=>{c.style.transitionDelay=''},{once:true})}));
+const reduce=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const bar=document.querySelector('.progress');
+const onScroll=()=>{const h=document.documentElement;bar.style.transform='scaleX('+(h.scrollTop/((h.scrollHeight-h.clientHeight)||1))+')'};
+addEventListener('scroll',onScroll,{passive:true});onScroll();
+const stats=document.querySelector('.stats');
+if(stats&&!reduce){const nums=[...stats.querySelectorAll('b')].map(b=>{const m=b.textContent.match(/^(\d+)(.*)$/);return m&&{b,n:+m[1],s:m[2]}}).filter(Boolean);
+let done=false;nums.forEach(x=>x.b.textContent='0'+x.s);
+const run=()=>{if(done)return;done=true;so.disconnect();removeEventListener('scroll',chk);const t0=performance.now(),D=1400;
+const step=now=>{const p=Math.min(1,(now-t0)/D),e=1-Math.pow(1-p,3);nums.forEach(x=>x.b.textContent=Math.round(x.n*e)+x.s);if(p<1)requestAnimationFrame(step)};requestAnimationFrame(step)};
+const chk=()=>{if(stats.getBoundingClientRect().top<innerHeight)run()};
+const so=new IntersectionObserver(es=>{if(es[0].isIntersecting)run()},{threshold:.2});so.observe(stats);
+addEventListener('scroll',chk,{passive:true});chk()}
 </script>
 </body>
 </html>
