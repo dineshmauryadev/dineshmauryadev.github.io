@@ -189,10 +189,60 @@ nav.top ul a:hover::after{transform:scaleX(1);transform-origin:left}
 .sk li:hover{transform:translateY(-2px);background:var(--c2);color:#fff}
 .hi h3{font-size:26px;margin:16px 0 8px}
 .hi p{color:#55514a;font-size:15px;font-weight:400;line-height:1.6}
+/* ---------- apps ---------- */
+.apps{grid-template-columns:repeat(3,minmax(0,1fr))}
+.proj{padding:28px}
+.proj .head{display:flex;align-items:center;gap:16px;margin-bottom:16px}
+.proj .head img{width:64px;height:64px;border-radius:16px;flex:none;box-shadow:0 10px 24px -10px rgba(26,25,22,.45);background:#fff}
+.proj h3{font-size:26px;margin:4px 0 0;display:block}
+.badge{display:inline-flex;align-items:center;gap:6px;font:500 11.5px "DM Sans";letter-spacing:.1em;text-transform:uppercase;padding:4px 10px;border-radius:99px}
+.badge.live{background:var(--accent-soft);color:var(--accent)}
+.badge.live::before{content:"";width:6px;height:6px;border-radius:50%;background:#22c55e}
+.badge.soon{background:#f3ecdf;color:#8a6a2f}
+.proj p{font-weight:400;font-size:15.5px;line-height:1.6}
+.proj .links{align-items:center;gap:10px}
+.proj .links a.store{display:inline-flex;align-items:center;gap:8px;border:0;padding:10px 18px;border-radius:99px;background:var(--dark);color:#fff;font-size:14px;transition:background .2s,transform .2s}
+.proj .links a.store:hover{background:var(--accent);transform:translateY(-2px)}
+.proj .links span.store{display:inline-flex;align-items:center;gap:8px;padding:10px 18px;border-radius:99px;border:1px dashed #cfc9bc;color:var(--soft);font-size:14px}
+.proj .links a.pp{border:0;padding:10px 6px;color:var(--soft);font-size:14px;text-decoration:underline;text-underline-offset:3px}
+.proj .links a.pp:hover{color:var(--ink)}
+/* ---------- services ---------- */
+.services{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.svc{background:var(--paper);border:1px solid var(--line);border-radius:22px;padding:28px;transition:transform .25s,box-shadow .25s,border-color .25s,opacity .8s}
+.svc:hover{transform:translateY(-4px);box-shadow:0 16px 36px rgba(26,25,22,.07);border-color:#cfe3dc}
+.svc .ic{display:grid;place-items:center;width:52px;height:52px;border-radius:16px;color:#fff;background:linear-gradient(135deg,var(--c1),var(--c2));box-shadow:0 12px 26px -12px var(--c2)}
+.svc .ic svg{width:26px;height:26px}
+.svc h3{font:600 19px/1.3 "DM Sans";margin:20px 0 8px}
+.svc p{margin:0;color:#55514a;font-size:15px;font-weight:400;line-height:1.6}
+/* ---------- privacy ---------- */
+.policies{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.pol{display:flex;align-items:center;gap:14px;background:var(--paper);border:1px solid var(--line);border-radius:18px;padding:16px 18px;text-decoration:none;transition:transform .2s,border-color .2s,box-shadow .2s}
+.pol:hover{transform:translateY(-3px);border-color:#cfe3dc;box-shadow:0 12px 28px rgba(26,25,22,.06)}
+.pol img{width:44px;height:44px;border-radius:12px;flex:none}
+.pol b{display:block;font-weight:600;font-size:16px;line-height:1.3}
+.pol span{display:block;color:var(--soft);font-size:13.5px;line-height:1.4}
+.pol i{margin-left:auto;font-style:normal;color:var(--accent);font-size:18px}
+.note{margin:22px 0 0;color:var(--soft);font-size:15px;font-weight:400}
+/* ---------- footer ---------- */
+footer.site{margin-top:110px;border-top:1px solid var(--line);padding:56px 0 30px;text-align:left;font-size:15px}
+.fgrid{display:grid;grid-template-columns:minmax(0,1.6fr) repeat(3,minmax(0,1fr));gap:32px}
+.fgrid .fb{font:400 24px "DM Serif Display",serif;color:var(--ink)}
+.fgrid p{margin:8px 0 16px;color:var(--soft);font-weight:400;max-width:32ch}
+.fgrid h4{margin:0 0 14px;font:600 12.5px "DM Sans";letter-spacing:.14em;text-transform:uppercase;color:var(--ink)}
+.fgrid ul{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.fgrid a{text-decoration:none;color:var(--soft);font-weight:400}
+.fgrid a:hover{color:var(--accent)}
+.fsoc{display:flex;gap:10px}
+.fsoc a{width:40px;height:40px;border-radius:50%;border:1px solid var(--line);display:grid;place-items:center;color:var(--ink);background:var(--paper);transition:background .2s,color .2s,transform .2s}
+.fsoc a:hover{background:var(--dark);color:#fff;transform:translateY(-2px)}
+.fbot{margin-top:44px;padding-top:22px;border-top:1px solid var(--line);display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px;color:var(--soft);font-size:14px}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}.progress{display:none}}
 @media (max-width:1024px){
   .skills{grid-template-columns:repeat(2,minmax(0,1fr))}
   .highs{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .apps,.services,.policies{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .fgrid{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .fgrid>:first-child{grid-column:1/-1}
 }
 @media (max-width:860px){
   .wrap{padding:0 22px}
@@ -230,7 +280,10 @@ nav.top ul a:hover::after{transform:scaleX(1);transform-origin:left}
   .photo,.avatar{width:128px;height:128px;border-width:5px}
   .stats b{font-size:32px}
   .stats span{font-size:11px;letter-spacing:.1em}
-  .skills,.highs{grid-template-columns:minmax(0,1fr)}
+  .skills,.highs,.apps,.services,.policies{grid-template-columns:minmax(0,1fr)}
+  .fgrid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  footer.site{margin-top:80px}
+  .fbot{justify-content:center;text-align:center}
   .sk,.hi{padding:24px 20px;border-radius:18px}
   .btns{flex-direction:column;align-items:stretch}
   .btn{justify-content:center}
@@ -248,7 +301,7 @@ nav.top ul a:hover::after{transform:scaleX(1);transform-origin:left}
 
 <nav class="top"><div class="wrap">
   <a class="brand" href="#">Dinesh Maurya</a>
-  <ul><li><a href="#skills">Skills</a></li><li><a href="#highlights">Highlights</a></li><li><a href="#contact">Contact</a></li></ul>
+  <ul><li><a href="#apps">Apps</a></li><li><a href="#skills">Skills</a></li><li><a href="#services">Services</a></li><li><a href="#privacy">Privacy</a></li><li><a href="#contact">Contact</a></li></ul>
 </div></nav>
 
 <header class="hero"><div class="wrap">
@@ -259,7 +312,8 @@ nav.top ul a:hover::after{transform:scaleX(1);transform-origin:left}
       <h1>Dinesh <em>Maurya</em></h1>
       <p class="lede">I'm a Senior Android Developer building Android and Flutter apps, including IoT apps that talk to real hardware over BLE and MQTT. 7+ years shipping to the Play Store and App Store with Kotlin, Java and Flutter.</p>
       <div class="btns">
-        <a class="btn dark" href="mailto:dkmaurya295@gmail.com">Get in touch →</a>
+        <a class="btn dark" href="#apps">View my apps →</a>
+        <a class="btn out" href="mailto:dkmaurya295@gmail.com">Get in touch</a>
       </div>
     </div>
   </div>
@@ -272,6 +326,31 @@ nav.top ul a:hover::after{transform:scaleX(1);transform-origin:left}
 </div></header>
 
 <main class="wrap">
+  <section id="apps">
+    <div class="label rv">My apps</div>
+    <h2 class="sec-title rv">Apps I've <em>built &amp; published</em></h2>
+    <div class="projects apps">
+      <article class="proj rv">
+        <div class="head"><img src="assets/app-hindishayari.png" alt="" width="64" height="64"><div><span class="badge live">On Google Play</span><h3>Hindi Shayari</h3></div></div>
+        <p>A collection of Hindi shayari sorted by mood and topic. Read, copy and share your favourite lines in one tap.</p>
+        <div class="tags"><span>Java</span><span>Android</span><span>AdMob</span></div>
+        <div class="links"><a class="store" href="https://play.google.com/store/apps/details?id=com.maurya.apps.hindishayari" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true"><path d="M4 2.6v18.8c0 .5.5.8.9.6L21 13c.5-.3.5-1 0-1.3L4.9 2c-.4-.2-.9.1-.9.6z"/></svg>View on Google Play</a></div>
+      </article>
+      <article class="proj rv">
+        <div class="head"><img src="assets/app-statuskeep.png" alt="" width="64" height="64"><div><span class="badge soon">Coming soon</span><h3>StatusKeep</h3></div></div>
+        <p>A status saver for WhatsApp and WhatsApp Business. Save, keep for a set time, share or repost images and videos. Everything stays on the phone.</p>
+        <div class="tags"><span>Kotlin Multiplatform</span><span>Compose</span><span>SAF</span></div>
+        <div class="links"><span class="store">Coming to Google Play</span><a class="pp" href="https://mauryaappslab.github.io/privacy/" target="_blank" rel="noopener">Privacy policy</a></div>
+      </article>
+      <article class="proj rv">
+        <div class="head"><img src="assets/app-stepcounter.png" alt="" width="64" height="64"><div><span class="badge soon">Coming soon</span><h3>Step Counter</h3></div></div>
+        <p>A simple pedometer that counts your steps with the phone's own sensors, tracks your daily progress and your best records.</p>
+        <div class="tags"><span>Android</span><span>Sensors</span></div>
+        <div class="links"><span class="store">Coming to Google Play</span><a class="pp" href="https://mauryaappslab.github.io/stepcounter-privacy/" target="_blank" rel="noopener">Privacy policy</a></div>
+      </article>
+    </div>
+  </section>
+
   <section id="skills">
     <div class="label rv">Technical skills</div>
     <h2 class="sec-title rv">What I <em>work with</em></h2>
@@ -285,6 +364,19 @@ nav.top ul a:hover::after{transform:scaleX(1);transform-origin:left}
     </div>
   </section>
 
+  <section id="services">
+    <div class="label rv">Services</div>
+    <h2 class="sec-title rv">What I can <em>build for you</em></h2>
+    <div class="services">
+      <div class="svc rv" style="--c1:#3ddc84;--c2:#0f9d58"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="2.5" width="12" height="19" rx="2.5"/><path d="M10.5 18.5h3"/></svg></div><h3>Native Android apps</h3><p>Kotlin and Jetpack Compose apps with clean MVVM architecture, built to be fast and easy to maintain.</p></div>
+      <div class="svc rv" style="--c1:#a78bfa;--c2:#6d28d9"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="17" r="1.6" fill="currentColor"/><path d="M8.5 13.5a5 5 0 0 1 7 0M5.5 10.5a9 9 0 0 1 13 0M2.5 7.5a13 13 0 0 1 19 0"/></svg></div><h3>IoT &amp; BLE apps</h3><p>Apps that pair with real hardware over BLE and MQTT: device setup, live data and remote control.</p></div>
+      <div class="svc rv" style="--c1:#38bdf8;--c2:#2563eb"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="4" width="12" height="15" rx="2"/><rect x="12" y="8" width="9.5" height="13" rx="2"/></svg></div><h3>Cross-platform apps</h3><p>One codebase for Android and iOS with Flutter or Kotlin Multiplatform, released on both stores.</p></div>
+      <div class="svc rv" style="--c1:#fbbf24;--c2:#ea580c"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 18a4.5 4.5 0 0 1-.6-9 6 6 0 0 1 11.4 1.5A3.75 3.75 0 0 1 17.5 18z"/></svg></div><h3>Firebase &amp; APIs</h3><p>Sign-in, cloud storage, push notifications and REST APIs with Retrofit, plus offline data with Room.</p></div>
+      <div class="svc rv" style="--c1:#fb923c;--c2:#dc2626"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9.5 14.5 7 12c1.2-4.6 5.4-8.6 13-9-.4 7.6-4.4 11.8-9 13z"/><circle cx="15" cy="9" r="1.6"/><path d="M7 12H4l2.5-3.5H10M12 17v3l3.5-2.5V14"/></svg></div><h3>Store publishing</h3><p>Play Store and App Store releases: listings, data safety forms, privacy policies, signing and updates.</p></div>
+      <div class="svc rv" style="--c1:#f472b6;--c2:#be185d"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="13.5" cy="6.5" r="1.2" fill="currentColor"/><circle cx="17.5" cy="10.5" r="1.2" fill="currentColor"/><circle cx="8.5" cy="7.5" r="1.2" fill="currentColor"/><path d="M12 2a10 10 0 0 0 0 20c1 0 1.7-.8 1.7-1.7 0-.4-.2-.8-.4-1.1-.3-.3-.4-.7-.4-1.1 0-.9.8-1.7 1.7-1.7h2A5.4 5.4 0 0 0 22 11c0-5-4.5-9-10-9z"/></svg></div><h3>UI that feels right</h3><p>Material 3 interfaces with smooth motion, dark mode and layouts that work on every screen size.</p></div>
+    </div>
+  </section>
+
   <section id="highlights">
     <div class="label rv">Highlights</div>
     <h2 class="sec-title rv">Milestones &amp; <em>education</em></h2>
@@ -294,6 +386,16 @@ nav.top ul a:hover::after{transform:scaleX(1);transform-origin:left}
       <div class="hi rv"><div class="ic ic-book"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5V5.5A2.5 2.5 0 0 1 6.5 3H20v16H6.5A2.5 2.5 0 0 0 4 21.5"/><path class="page" d="M8.5 7.5h7M8.5 11h5"/></svg></div><h3>BCA</h3><p>Chhatrapati Shahu Ji Maharaj University, Kanpur<br>2016</p></div>
       <div class="hi rv"><div class="ic ic-cap"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><g class="hat"><path d="m2 9 10-5 10 5-10 5z"/><path d="M6 11.2V16c3 2.2 9 2.2 12 0v-4.8"/></g><path class="tassel" d="M22 9v5.5"/></svg></div><h3>MCA</h3><p>Dr. A. P. J. Abdul Kalam Technical University, Lucknow<br>2018</p></div>
     </div>
+  </section>
+
+  <section id="privacy">
+    <div class="label rv">Privacy</div>
+    <h2 class="sec-title rv">App privacy <em>policies</em></h2>
+    <div class="policies">
+      <a class="pol rv" href="https://mauryaappslab.github.io/privacy/" target="_blank" rel="noopener"><img src="assets/app-statuskeep.png" alt="" width="44" height="44"><div><b>StatusKeep</b><span>Privacy policy</span></div><i aria-hidden="true">↗</i></a>
+      <a class="pol rv" href="https://mauryaappslab.github.io/stepcounter-privacy/" target="_blank" rel="noopener"><img src="assets/app-stepcounter.png" alt="" width="44" height="44"><div><b>Step Counter</b><span>Privacy policy</span></div><i aria-hidden="true">↗</i></a>
+    </div>
+    <p class="note rv">Questions about any of my apps? Write to <a href="mailto:dkmaurya295@gmail.com">dkmaurya295@gmail.com</a>.</p>
   </section>
 
   <div class="contact rv" id="contact">
@@ -312,7 +414,22 @@ nav.top ul a:hover::after{transform:scaleX(1);transform-origin:left}
   </div>
 </main>
 
-<footer>© <span id="y">2026</span> Dinesh Maurya</footer>
+<footer class="site"><div class="wrap">
+  <div class="fgrid">
+    <div>
+      <div class="fb">Dinesh Maurya</div>
+      <p>Senior Android Developer building Android, Flutter and IoT apps from Bangalore.</p>
+      <div class="fsoc">
+        <a href="mailto:dkmaurya295@gmail.com" aria-label="Email"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg></a>
+        <a href="https://github.com/dineshmauryadev" target="_blank" rel="noopener" aria-label="GitHub"><svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true"><path d="M12 .5a11.5 11.5 0 0 0-3.64 22.41c.58.1.79-.25.79-.56v-2c-3.2.7-3.88-1.37-3.88-1.37-.53-1.33-1.28-1.69-1.28-1.69-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.71 1.26 3.37.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.69 0-1.26.45-2.28 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.83 1.19 3.09 0 4.42-2.7 5.39-5.26 5.68.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 12 .5Z"/></svg></a>
+      </div>
+    </div>
+    <div><h4>Quick links</h4><ul><li><a href="#apps">Apps</a></li><li><a href="#skills">Skills</a></li><li><a href="#services">Services</a></li><li><a href="#highlights">Highlights</a></li><li><a href="#contact">Contact</a></li></ul></div>
+    <div><h4>My apps</h4><ul><li><a href="https://play.google.com/store/apps/details?id=com.maurya.apps.hindishayari" target="_blank" rel="noopener">Hindi Shayari</a></li><li><a href="#apps">StatusKeep</a></li><li><a href="#apps">Step Counter</a></li></ul></div>
+    <div><h4>Privacy</h4><ul><li><a href="https://mauryaappslab.github.io/privacy/" target="_blank" rel="noopener">StatusKeep policy</a></li><li><a href="https://mauryaappslab.github.io/stepcounter-privacy/" target="_blank" rel="noopener">Step Counter policy</a></li></ul></div>
+  </div>
+  <div class="fbot"><span>© <span id="y">2026</span> Dinesh Maurya. All rights reserved.</span><span>Made in Bangalore</span></div>
+</div></footer>
 
 <script>
 document.getElementById('y').textContent=new Date().getFullYear();
